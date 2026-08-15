@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design references (local only, large base64-embedded exports, not part of the app)
+/references
+
+# opencode internal state (not part of the app)
+/.agents
+skills-lock.json

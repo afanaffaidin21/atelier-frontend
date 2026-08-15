@@ -1,5 +1,14 @@
 import { gql } from "graphql-request";
 import { wpClient } from "@/lib/wp-client";
+import Hero from "@/components/sections/Hero";
+import Manifesto from "@/components/sections/Manifesto";
+import PortfolioPreview from "@/components/sections/PortfolioPreview";
+import Proses, { PROSES_STEPS_HOME } from "@/components/sections/Proses";
+import LayananPreview from "@/components/sections/LayananPreview";
+import TestimoniSection from "@/components/sections/TestimoniSection";
+import CtaSection from "@/components/sections/CtaSection";
+import Container from "@/components/ui/Container";
+import Section from "@/components/ui/Section";
 import styles from "./page.module.css";
 
 // Minimal built-in field (no custom post types needed yet) — just to prove
@@ -36,23 +45,36 @@ export default async function Home() {
   }
 
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <h1>Atelier Frontend</h1>
-        {error ? (
-          <p style={{ color: "crimson" }}>
-            Gagal konek ke WPGraphQL: {error}
-          </p>
-        ) : (
-          <div>
-            <p>Terhubung ke WordPress backend.</p>
-            <p>
-              Site title: <strong>{siteTitle}</strong>
+    <>
+      <Hero />
+      <Manifesto />
+      <PortfolioPreview />
+      <Proses
+        kicker="N° 04 — Proses"
+        heading="Cara kami bekerja"
+        flowTag="01 → 02 → 03 → 04"
+        steps={PROSES_STEPS_HOME}
+      />
+      <LayananPreview />
+      <TestimoniSection />
+      <CtaSection />
+      <Section>
+        <Container>
+          {error ? (
+            <p className={styles.testError}>
+              Gagal konek ke WPGraphQL: {error}
             </p>
-            <p>Description: {siteDescription}</p>
-          </div>
-        )}
-      </main>
-    </div>
+          ) : (
+            <div>
+              <p className={styles.testLabel}>Dev check — WPGraphQL:</p>
+              <p>
+                Terhubung ke WordPress backend. Site title:{" "}
+                <strong>{siteTitle}</strong> — {siteDescription}
+              </p>
+            </div>
+          )}
+        </Container>
+      </Section>
+    </>
   );
 }
