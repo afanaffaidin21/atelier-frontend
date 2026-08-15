@@ -4,8 +4,36 @@ import Logo from "@/components/ui/Logo";
 import { CONTACT, NAV_LINKS, SITE } from "@/lib/constants";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
+async function checkWpStatus() {
+  const endpoint = process.env.WORDPRESS_GRAPHQL_URL;
+
+  if (!endpoint) {
+    return false;
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: "{ generalSettings { title } }" }),
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!res.ok) {
+      return false;
+    }
+
+    const json = await res.json();
+    return Boolean(json?.data?.generalSettings);
+  } catch {
+    return false;
+  }
+}
+
+export default async function Footer() {
   const year = new Date().getFullYear();
+  const wpConnected = await checkWpStatus();
 
   return (
     <footer className={styles.footer}>
@@ -58,7 +86,11 @@ export default function Footer() {
         <div className={styles.bottom}>
           <p className={styles.copyright}>
             © {year} {SITE.name}. Seluruh hak cipta dilindungi.
-          </p>        </div>
+          </p>
+          <p className={styles.wpStatus}>
+            {wpConnected ? "WordPress terhubung" : "WordPress tidak terjangkau"}
+          </p>
+        </div>
       </Container>
     </footer>
   );
