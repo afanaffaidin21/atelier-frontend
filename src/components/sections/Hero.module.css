@@ -1,0 +1,253 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.gridLineLeft {
+  left: 25%;
+}
+
+.gridLineRight {
+  left: 75%;
+}
+
+@media (max-width: 1023.98px) {
+  .gridLine {
+    display: none;
+  }
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+.text {
+  max-width: 56ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.kickerDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--color-accent);
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.headlineLine {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-text);
+}
+
+.headlineAccent {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.body {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-xs);
+}
+
+.textLink {
+  font-family: var(--font-heading-family);
+  font-size: 1.3125rem;
+  color: var(--color-text);
+  transition: color 200ms ease;
+}
+
+.textLink:hover {
+  color: var(--color-accent);
+}
+
+.coord {
+  font-family: var(--font-mono-family);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.figureCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.dimLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono-family);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.dimRule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.figure {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tick {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-style: solid;
+  border-width: 2px 0 0 2px;
+  border-color: var(--color-border);
+}
+
+.tickTopLeft {
+  top: -1px;
+  left: -1px;
+}
+
+.tickTopRight {
+  top: -1px;
+  right: -1px;
+  transform: rotate(90deg);
+}
+
+.tickBottomLeft {
+  bottom: -1px;
+  left: -1px;
+  transform: rotate(-90deg);
+}
+
+.tickBottomRight {
+  bottom: -1px;
+  right: -1px;
+  transform: rotate(180deg);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono-family);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Scroll-entry reveal */
+.kicker,
+.headlineLine,
+.body,
+.ctas,
+.coord,
+.figureCol {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible .kicker,
+.visible .headlineLine,
+.visible .body,
+.visible .ctas,
+.visible .coord,
+.visible .figureCol {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visible .headlineLine {
+  transition-delay: 60ms;
+}
+
+.visible .headlineLine:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.visible .headlineLine:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.visible .body {
+  transition-delay: 240ms;
+}
+
+.visible .ctas {
+  transition-delay: 320ms;
+}
+
+.visible .coord {
+  transition-delay: 400ms;
+}

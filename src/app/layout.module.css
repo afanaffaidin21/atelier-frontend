@@ -1,0 +1,25 @@
+.content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.skipLink {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-body-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 200ms ease;
+}
+
+.skipLink:focus {
+  top: var(--space-sm);
+}
